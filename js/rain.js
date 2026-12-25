@@ -1,0 +1,14 @@
+// Photo storm: all 46 photos fall like snow, pile up, and can be thrown
+import {$,PHOTOS,bitmap,sfx,buzz,openPhoto,whileVisible,fit,rand,clamp,near,RM} from './core.js';
+const cv=$('#rainC'),x=cv.getContext('2d');const FT=296;let at,W,H,S,B=[],held=null,down=null,hist=[],started=false;
+function size(){fit(cv,1.75);W=cv.clientWidth;H=cv.clientHeight;S=clamp(W*.24,82,150)}
+function drop(){size();const o=[...Array(PHOTOS).keys()].sort(()=>Math.random()-.5);B=o.map((i,k)=>({i,x:rand(S*.4,W-S*.4),y:RM?rand(H*.3,H*.8):-S-k*62,vx:rand(-1,1),vy:0,a:rand(-.5,.5),w:rand(-.03,.03),f:H-FT-S*.45-rand(0,1)**1.35*(H-FT-S*1.25-190),s:rand(.88,1.1),rest:false}));sfx('whoosh')}
+near(cv,async()=>{at=await bitmap('img/atlas.webp');size();whileVisible(cv,frame,{threshold:.25,change:v=>{if(v&&!started){started=true;drop()}}})},'1200px');
+$('#again').onclick=()=>{started=true;buzz([10,20,30]);drop()};
+const find=(X,Y)=>[...B].reverse().find(b=>{const c=Math.cos(-b.a),s=Math.sin(-b.a),dx=X-b.x,dy=Y-b.y;return Math.abs(dx*c-dy*s)<S*b.s*.55&&Math.abs(dx*s+dy*c)<S*b.s*.64});
+cv.addEventListener('pointerdown',e=>{const b=find(e.offsetX,e.offsetY);if(!b)return;held=b;down=[e.offsetX,e.offsetY,performance.now()];hist=[[e.offsetX,e.offsetY,performance.now()]];b.ox=b.x-e.offsetX;b.oy=b.y-e.offsetY;B.splice(B.indexOf(b),1);B.push(b);b.rest=false;buzz(6);if(e.pointerType!=='touch')cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!held)return;held.x=e.offsetX+held.ox;held.y=e.offsetY+held.oy;hist.push([e.offsetX,e.offsetY,performance.now()]);if(hist.length>6)hist.shift()});
+const up=e=>{if(!held)return;const b=held;held=null;const m=Math.hypot(e.offsetX-down[0],e.offsetY-down[1]);if(e.type==='pointerup'&&m<9&&performance.now()-down[2]<450){sfx('tap');openPhoto(b.i+1);b.rest=true;return}const h=hist[0],dt=Math.max(16,performance.now()-h[2]);b.vx=clamp((e.offsetX-h[0])/dt*16,-34,34);b.vy=clamp((e.offsetY-h[1])/dt*16,-34,34);b.w=b.vx*.012;b.f=clamp(b.y+30+rand(0,160),200+S*.7,H-FT-S*.45);if(Math.hypot(b.vx,b.vy)>9)sfx('whoosh')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
+function frame(dt){if(W!==cv.clientWidth)size();const k=dt*60,d=cv.width/W;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);for(const b of B){if(b!==held&&!b.rest){b.vy+=.34*k;b.vx*=.985;b.x+=b.vx*k;b.y+=b.vy*k;b.a+=b.w*k;if(b.x<S*.3||b.x>W-S*.3){b.vx*=-.6;b.x=clamp(b.x,S*.3,W-S*.3)}if(b.y>b.f&&b.vy>0){b.y=b.f;b.vy*=-.32;b.w*=.5;b.vx*=.6;if(Math.abs(b.vy)<1.2){b.rest=true;b.vy=b.vx=0}}}if(b.y<-S*2)continue;
+  const s=S*b.s*(b===held?1.12:1),c=Math.cos(b.a),n=Math.sin(b.a);x.setTransform(d*c,d*n,-d*n,d*c,b.x*d,b.y*d);x.fillStyle=b===held?'rgba(60,85,110,.28)':'rgba(60,85,110,.2)';const q=b===held?12:4;x.fillRect(-s*.5+q*.4,-s*.57+q,s*1.02,s*1.2);x.fillStyle='#fff';x.fillRect(-s*.5,-s*.57,s,s*1.18);x.drawImage(at,b.i%8*256,(b.i/8|0)*256,256,256,-s*.44,-s*.51,s*.88,s*.88)}}
