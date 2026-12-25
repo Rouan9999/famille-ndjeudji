@@ -16,8 +16,8 @@ export function setLang(l){lang=l;store.set('nj-lang',l);document.documentElemen
   $('#lang').textContent=l==='fr'?'EN':'FR';$('#lang').setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');dispatchEvent(new Event('langchange2'))}
 
 // sound: a tiny music box and effects, all synthesised
-let ac,master,musicOn=false,timer;
-function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A;master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+let ac,master,musicOn=false;
+function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A;master=ac.createGain();master.gain.value=.5;master.connect(ac.destination)}if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
 function bell(f,at,len=1.6,g=.22){for(const [m,v] of [[1,1],[2.76,.28],[5.4,.1]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*m;o.type='sine';e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(g*v,at+.006);e.gain.exponentialRampToValueAtTime(.0004,at+len/m**.5);o.connect(e).connect(master);o.start(at);o.stop(at+len)}}
 function noise(at,len,f,g,q=.8,to){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const l=ac.createBiquadFilter(),e=ac.createGain();l.type='bandpass';l.frequency.setValueAtTime(f,at);if(to)l.frequency.exponentialRampToValueAtTime(to,at+len);l.Q.value=q;e.gain.setValueAtTime(g,at);e.gain.exponentialRampToValueAtTime(.0005,at+len);n.connect(l).connect(e).connect(master);n.start(at)}
 const N={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, hz=n=>261.63*2**(((N[n[0]]??0)+(n.includes('#')?1:0)+(n.includes('b')?-1:0))/12+(+n.at(-1)-4));
@@ -31,12 +31,11 @@ export function sfx(k){if(!audio())return;const n=ac.currentTime;
   else if(k==='jump'){const o=ac.createOscillator(),e=ac.createGain();o.frequency.setValueAtTime(280,n);o.frequency.exponentialRampToValueAtTime(760,n+.16);e.gain.setValueAtTime(.16,n);e.gain.exponentialRampToValueAtTime(.001,n+.24);o.connect(e).connect(master);o.start(n);o.stop(n+.25)}
   else if(k==='bad'){const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(180,n);o.frequency.linearRampToValueAtTime(90,n+.25);e.gain.setValueAtTime(.3,n);e.gain.exponentialRampToValueAtTime(.001,n+.3);o.connect(e).connect(master);o.start(n);o.stop(n+.3)}
   else if(k==='grand')[['C4','G4','E5','C6'],['F4','A4','C5','F5'],['G4','B4','D5','G5'],['C4','E5','G5','C6','E6']].forEach((ch,i)=>ch.forEach((x,j)=>bell(hz(x),n+i*.42+j*.045,2.4,.14)))}
-// traditional carols, 1824 / 1857 / 1818
-const SONGS=[[132,'G4:1 C5:1.5 C5:.5 C5:2 D5:1 E5:1.5 E5:.5 E5:2 E5:1 D5:1 E5:1 F5:2 B4:2 D5:2 C5:2 R:1 G5:1 G5:1 E5:1 A5:2 G5:1 G5:1 F5:1 F5:2 F5:1 F5:1 D5:1 G5:2 F5:1 F5:1 E5:1 E5:2'],[176,'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:1 G5:1 G5:1 F5:1 D5:1 C5:4'],[108,'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1.5 G4:.5 E4:1 G4:1.5 F4:.5 D4:1 C4:4']];
-let song=0;
-function playSong(){if(!musicOn||!audio())return;const [bpm,s]=SONGS[song++%SONGS.length],b=60/bpm;let at=ac.currentTime+.1,k=0;for(const x of s.split(' ')){const [n,l]=x.split(':');if(n!=='R'){bell(hz(n)*2,at,1.9,.1);if(k++%3===0)bell(hz(n)/2,at,2.2,.07)}at+=l*b}timer=setTimeout(playSong,(at-ac.currentTime+1.2)*1000)}
-let gate;
-export function music(on){musicOn=on;$('#snd').setAttribute('aria-pressed',on);clearTimeout(timer);if(on){if(gate)gate.disconnect();audio();playSong()}else if(ac){const old=master;master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);old.gain.linearRampToValueAtTime(0,ac.currentTime+.3);setTimeout(()=>old.disconnect(),400)}}
+// carols play from an audio file: iPhones mute synthesised sound when the ring switch is off, but not this
+let mu;
+export function music(on){musicOn=on;$('#snd').setAttribute('aria-pressed',on);if(!mu){mu=new Audio('a/carols.m4a');mu.loop=true;mu.preload='auto';mu.volume=.6}try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch{}
+  if(on)mu.play().catch(e=>{if(e.name==='AbortError')return;musicOn=false;$('#snd').setAttribute('aria-pressed',false)});else mu.pause()}
+document.addEventListener('visibilitychange',()=>{if(mu&&musicOn)document.hidden?mu.pause():mu.play().catch(()=>{})});
 export const musicPlaying=()=>musicOn;
 export const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
@@ -52,7 +51,7 @@ let tt;export function toast(m,ms=2600){const e=$('#toast');e.textContent=m;e.cl
 export const STARS=['home','tree','gifts','globe','films','game','card','album'];
 let got=new Set(store.get('nj-stars',[]).filter(s=>STARS.includes(s)));
 export const stars=()=>got;
-export function earn(id){if(got.has(id))return;got.add(id);store.set('nj-stars',[...got]);sfx('star');buzz([20,40,20]);drawStars();toast(got.size===STARS.length?t('All 8 stars. Merry Christmas!','Les 8 étoiles. Joyeux Noël !'):t(`Star ${got.size} of 8`,`Étoile ${got.size} sur 8`));if(got.size===STARS.length)dispatchEvent(new Event('allstars'))}
+export function earn(id){if(got.has(id))return;got.add(id);store.set('nj-stars',[...got]);sfx('star');buzz([20,40,20]);drawStars();if(!document.body.classList.contains('inalbum'))toast(got.size===STARS.length?t('All 8 stars. Merry Christmas!','Les 8 étoiles. Joyeux Noël !'):t(`Star ${got.size} of 8`,`Étoile ${got.size} sur 8`));if(got.size===STARS.length)dispatchEvent(new Event('allstars'))}
 export function drawStars(){$('#stars').innerHTML=STARS.map(s=>`<svg class="${got.has(s)?'on':''}" aria-hidden="true"><use href="#star"/></svg>`).join('');$('#stars').setAttribute('aria-label',`${got.size}/8`);for(const a of $$('#dock a'))a.classList.toggle('got',got.has(a.hash.slice(1)))}
 
 // run a loop only while its section is on screen and nothing covers it
@@ -67,13 +66,13 @@ export function fit(cv,max=2){const r=cv.getBoundingClientRect(),d=Math.min(max,
 // viewer: items are {src, video?, poster?}
 const V=$('#view'),R=$('#vr');let items=[],cur=0,nameOf,onClose;
 export function openView(list,i,name,done){items=list;nameOf=name;onClose=done;R.innerHTML=list.map(()=>'<div></div>').join('');cur=i;V.showModal();pauseAll(true);R.style.scrollBehavior='auto';R.scrollLeft=i*R.clientWidth;fill();R.focus({preventScroll:true})}
-function fill(){[...R.children].forEach((d,j)=>{const n=Math.abs(j-cur)<=1,m=items[j];if(n&&!d.firstChild){d.innerHTML=m.video?`<video playsinline controls loop preload="metadata"></video>`:'<img alt="">';const e=d.firstChild;if(m.poster)e.poster=m.poster;e.src=m.src;if(!m.video)e.alt=nameOf(j)}if(!n&&d.firstChild)d.innerHTML='';const v=d.querySelector('video');if(v)j===cur?v.play().catch(()=>{}):v.pause()});$('#vn').textContent=nameOf(cur);$('#vp').disabled=cur===0;$('#vx').disabled=cur===items.length-1}
+function fill(){[...R.children].forEach((d,j)=>{const n=Math.abs(j-cur)<=1,m=items[j];if(n&&!d.firstChild){d.innerHTML=m.video?`<video playsinline controls loop preload="metadata"></video>`:'<img alt="">';const e=d.firstChild;if(m.poster)e.poster=m.poster;e.src=m.src;if(!m.video)e.alt=nameOf(j)}if(!n&&d.firstChild)d.innerHTML='';const v=d.querySelector('video');if(v)j===cur?v.play().catch(()=>{}):v.pause()});$('#vn').textContent=nameOf(cur);$('#vd').hidden=!items[cur].k;if(items[cur].k)dispatchEvent(new CustomEvent('prepitem',{detail:[items[cur].k]}));$('#vp').disabled=cur===0;$('#vx').disabled=cur===items.length-1}
 R.addEventListener('scroll',()=>{const i=clamp(Math.round(R.scrollLeft/R.clientWidth),0,items.length-1);if(i!==cur){cur=i;fill()}},{passive:true});
 const step=d=>{const i=clamp(cur+d,0,items.length-1);R.scrollTo({left:i*R.clientWidth,behavior:RM?'auto':'smooth'})};
-$('#vp').onclick=()=>step(-1);$('#vx').onclick=()=>step(1);$('#vq').onclick=()=>V.close();
+$('#vp').onclick=()=>step(-1);$('#vx').onclick=()=>step(1);$('#vq').onclick=()=>V.close();$('#vd').onclick=()=>dispatchEvent(new CustomEvent('saveitem',{detail:[items[cur].k]}));
 V.addEventListener('close',()=>{R.innerHTML='';pauseAll(false);onClose?.()});
 V.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 let lt=0;R.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const n=Date.now();if(n-lt<330){const r=e.target.getBoundingClientRect();e.target.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;e.target.classList.toggle('z')}lt=n});
-export const openPhoto=i=>openView(Array.from({length:PHOTOS},(_,j)=>({src:photo(j+1)})),i-1,j=>`Photo ${j+1}`);
-export const openCollage=i=>openView(Array.from({length:COLLAGES},(_,j)=>({src:collage(j+1)})),i-1,j=>`Collage ${j+1}`);
+export const openPhoto=i=>openView(Array.from({length:PHOTOS},(_,j)=>({src:photo(j+1),k:['p',j+1]})),i-1,j=>`Photo ${j+1}`);
+export const openCollage=i=>openView(Array.from({length:COLLAGES},(_,j)=>({src:collage(j+1),k:['c',j+1]})),i-1,j=>`Collage ${j+1}`);
 export function snowSprite(s=48){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,'rgba(226,239,249,1)');g.addColorStop(.42,'rgba(218,234,246,.92)');g.addColorStop(.75,'rgba(208,227,242,.4)');g.addColorStop(1,'rgba(205,225,241,0)');x.fillStyle=g;x.fillRect(0,0,s,s);return c}

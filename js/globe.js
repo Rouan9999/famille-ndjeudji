@@ -1,5 +1,5 @@
 // Snow globe: the glass follows your hand on a spring, the snow keeps the momentum, a hard shake swaps who is inside
-import {$,RM,sfx,buzz,earn,whileVisible,fit,rand,clamp,lerp,bitmap,snowSprite,near} from './core.js';
+import {$,RM,sfx,buzz,earn,whileVisible,fit,rand,clamp,lerp,bitmap,snowSprite,near} from './core.js?v=1798186014';
 const cv=$('#globeC'),x=cv.getContext('2d'),WHO=['k-A084','k-B104','k-A037','k-A027','k-A053','k-A075','k-B093','k-A003','k-A077','k-A020'];
 let ims={},cur=0,next=null,fade=1,white=0,W=0,H=0,R=100,cx=0,cy=0,o={x:0,y:0,vx:0,vy:0,tx:0,ty:0,a:0},drag=null,E=0,S=[],sp=snowSprite(24),shakes=0;
 const get=k=>ims[k]??=(bitmap(`img/${k}.webp`).then(b=>ims[k]=b),null);

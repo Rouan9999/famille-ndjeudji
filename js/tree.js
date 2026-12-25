@@ -1,6 +1,6 @@
 // 3D snow-flocked tree with the 46 photos as glass ornaments
-import * as T from './three.module.min.js';
-import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,music,musicPlaying,RM,bitmap} from './core.js';
+import * as T from './three.module.min.js?v=1798186014';
+import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,music,musicPlaying,RM,bitmap} from './core.js?v=1798186014';
 const cv=$('#treeC'),sec=$('#tree');
 let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch{$('#treeL').textContent=t('This phone cannot show the 3D tree. The album has every photo.','Ce téléphone ne peut pas afficher le sapin 3D. L’album contient toutes les photos.')}
 if(R)start();

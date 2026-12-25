@@ -18,7 +18,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=1798186014">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -59,10 +59,10 @@
 <section id="book" aria-label="Album">
 <div id="album">
   <canvas id="bookC" aria-label="Christmas photo album"></canvas>
-  <div class="atop"><button class="chip w" id="aBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b data-fr="Retour">Back</b></button><button class="chip w" id="aFull" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="aname"><span id="aName"></span><span id="aNum"></span></div><button class="chip w" id="aPlay" aria-label="Play the album by itself"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
+  <div class="atop"><button class="ab" id="aBack" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="ab dl" id="aSave"><svg viewBox="0 0 24 24"><use href="#i-save"/></svg><b data-fr="Télécharger">Download</b></button></div>
   <button class="aside l" id="aPrev" aria-label="Previous page">‹</button><button class="aside r" id="aNext" aria-label="Next page">›</button>
   <p class="tapit" data-fr="Touche l’album pour l’ouvrir">Tap the album to open it</p>
-  <div class="abot"><div class="scroll chap" id="chap"></div><div class="scrub"><button class="pgb" id="sPrev" aria-label="Previous page">‹</button><input type="range" id="scrub" min="0" value="0" step="1" aria-label="Page"><button class="pgb" id="sNext" aria-label="Next page">›</button></div></div>
+  <div class="abot"><div class="scroll chap" id="chap"></div><p class="aname"><span id="aName"></span><span id="aNum"></span></p><div class="scrub"><button class="pgb" id="sPrev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><input type="range" id="scrub" min="0" value="0" step="1" aria-label="Page"><button class="pgb" id="sNext" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="pgb pl" id="aPlay" aria-label="Play the album by itself"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div></div>
 </div>
 </section>
 
@@ -125,13 +125,13 @@
 <nav id="dock" aria-label="Sections"></nav>
 <canvas id="snow" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <div id="toast" role="status"></div>
-<dialog id="view" aria-label="Photo viewer"><div class="rail" id="vr" tabindex="0"></div><div class="vc"><button class="btn sq" id="vp" aria-label="Previous">‹</button><span id="vn"></span><button class="btn sq" id="vx" aria-label="Next">›</button></div><button class="btn" id="vq" data-fr="Fermer">Close</button></dialog>
+<dialog id="view" aria-label="Photo viewer"><div class="rail" id="vr" tabindex="0"></div><div class="vc"><button class="btn sq" id="vp" aria-label="Previous">‹</button><span id="vn"></span><button class="btn sq" id="vx" aria-label="Next">›</button></div><button class="ab" id="vq" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="ab dl" id="vd"><svg viewBox="0 0 24 24"><use href="#i-save"/></svg><b data-fr="Télécharger">Download</b></button></dialog>
 <dialog id="saved"><p data-fr="Appuie longtemps sur la carte pour l’enregistrer.">Press and hold the card to save it.</p><img id="savedI" alt="Your card"><button class="btn" id="savedX" data-fr="Fermer">Close</button></dialog>
 
 <dialog id="msgBox" aria-label="Surprise message from Rouan"><svg class="gb" viewBox="0 0 400 400" aria-hidden="true"><use href="#bow" width="400" height="400"/></svg><div class="gx" aria-hidden="true"></div>
   <div class="mc"><h2 data-fr="Surprise !">Surprise!</h2><p data-fr="Un message de Rouan">A message from Rouan</p><div class="mv"><video id="msgV" playsinline preload="none"></video><div id="msgC" hidden></div><button id="msgS" class="btn" hidden data-fr="Touche pour le son">Tap for sound</button><div class="me"><button class="btn big" id="msgR" data-fr="Revoir">Watch again</button><button class="btn" id="msgG" data-fr="Continuer la visite">Keep exploring</button></div><div class="mp"><i id="msgP"></i></div></div><button id="msgX" class="btn sq" aria-label="Close">×</button></div></dialog>
 
 <canvas id="wipe" aria-hidden="true"></canvas>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=1798186014"></script>
 </body>
 </html>

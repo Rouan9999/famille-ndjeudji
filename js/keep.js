@@ -1,12 +1,12 @@
 // Save the pictures: all at once or one by one, straight to the phone's gallery or WhatsApp
-import {$,PHOTOS,COLLAGES,VIDEOS,pad,t,sfx,buzz,burst,near,toast} from './core.js';
+import {$,PHOTOS,COLLAGES,VIDEOS,pad,t,sfx,buzz,burst,near,toast} from './core.js?v=1798186014';
 const NM='Famille Ndjeudji';
 const SETS=[
  {id:'c',n:['Collages','Collages'],one:['collage','collage'],L:Array.from({length:COLLAGES},(_,i)=>({u:`dl/c${pad(i+1)}.jpg`,th:`t/c${pad(i+1)}.webp`,f:`${NM} Collage ${pad(i+1)}.jpg`}))},
  {id:'p',n:['Photos','Photos'],one:['photo','photo'],L:Array.from({length:PHOTOS},(_,i)=>({u:`dl/p${pad(i+1)}.jpg`,th:`t/p${pad(i+1)}.webp`,f:`${NM} Photo ${pad(i+1)}.jpg`}))},
  {id:'v',n:['Videos','Vidéos'],one:['video','vidéo'],L:VIDEOS.map((v,i)=>({u:v.src,th:v.poster,f:`${NM} Video ${pad(i+1)}.mp4`}))}];
 const tabs=$('#ktabs'),grid=$('#kgrid'),go=$('#kgo'),all=$('#kall');let S=SETS[0],busy=false,ready=null,at=0,run=0;
-const file=o=>o.p??=fetch(o.u).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>new File([b],o.f,{type:o.f.endsWith('mp4')?'video/mp4':'image/jpeg'})).catch(e=>{o.p=null;throw e});
+const held=[];const file=o=>{if(!o.p){held.push(o);if(held.length>16)held.shift().p=null}return o.p??=fetch(o.u).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>new File([b],o.f,{type:o.f.endsWith('mp4')?'video/mp4':'image/jpeg'})).catch(e=>{o.p=null;throw e})};
 const phone=matchMedia('(pointer:coarse)').matches;
 const can=phone&&!!navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File([new Uint8Array(4)],'a.jpg',{type:'image/jpeg'})]})}catch{return false}})();
 const STEP=/Android/i.test(navigator.userAgent)?10:50; // Android shares ten files at a time
@@ -26,4 +26,8 @@ const party=()=>{sfx('star');burst(innerWidth/2,innerHeight*.5,{n:70,v:14,up:5})
 go.onclick=async()=>{if(busy)return;buzz(10);const L=S.L;if(ready){const r=await send(ready.slice(at,at+STEP));if(r>0){at+=STEP;party();if(at>=L.length){at=0;ready=null}}label();return}
   busy=true;go.disabled=true;let f=null;const me=run+1;try{f=await fetchAll(L)}catch{toast(t('No connection. Try again.','Pas de connexion. Réessaie.'))}if(run!==me)return;busy=false;if(f){if(can)ready=f;else{down(await zip(f),`${NM} ${t(...S.n)}.zip`);party()}}label()};
 all.onclick=async()=>{if(busy)return;busy=true;go.disabled=true;let f=null;const me=run+1;try{f=await fetchAll([...SETS[0].L,...SETS[1].L])}catch{toast(t('No connection. Try again.','Pas de connexion. Réessaie.'))}if(run!==me)return;busy=false;if(f){down(await zip(f),`${NM}.zip`);party()}label()};
+// one picture at a time, from the album and the photo viewer
+const pick=d=>d.map(([s,n])=>SETS.find(x=>x.id===s).L[n-1]);
+addEventListener('prepitem',e=>{for(const o of pick(e.detail))if(!o.f.endsWith('mp4'))file(o).catch(()=>{})});
+addEventListener('saveitem',async e=>{buzz(10);try{const f=await Promise.all(pick(e.detail).map(file));if(can){if(await send(f)<0)toast(t('Ready. Tap Download again.','Prêt. Touche encore Télécharger.'))}else for(const x of f)await down(x,x.name)}catch{toast(t('No connection. Try again.','Pas de connexion. Réessaie.'))}});
 near($('#keep'),draw,'1200px');addEventListener('langchange2',()=>{if(grid.firstChild)draw()});
