@@ -1,7 +1,7 @@
 // The green book: sits on the page under the title, or fills the screen after a Christmas transition. One tap unwraps it
-import * as T from './three.module.min.js?v=1798186477';
-import {$,$$,clamp,lerp,rand,t,sfx,buzz,burst,earn,RM,pauseAll,openPhoto,openCollage,VIDEOS,bitmap} from './core.js?v=1798186477';
-import {PAGES,CH,PW,PH,VR,drawPage,drawCover,plaid} from './pages.js?v=1798186477';
+import * as T from './three.module.min.js?v=1798187274';
+import {$,$$,clamp,lerp,rand,t,sfx,buzz,burst,earn,RM,pauseAll,openPhoto,openCollage,VIDEOS,bitmap} from './core.js?v=1798187274';
+import {PAGES,CH,PW,PH,VR,drawPage,drawCover,plaid} from './pages.js?v=1798187274';
 const A=$('#album'),cv=$('#bookC'),AR=PH/PW;let R,S,C,ready=null,state='wrapped',open=false,full=false,vis=false,back=0,slid=0,worse=0,slow=0,W,H,wide=false,raf=0,last=0;
 let leaves=[],k=0,cover={p:0,v:0,t:0},bow={x:0,y:0,o:1,fly:0},tilt=[0,0],tt=[0,0],anim=0,play=0,flips=0,quiet=0;
 
@@ -13,7 +13,7 @@ async function wipe(mid,white){const c=$('#wipe'),x=c.getContext('2d');document.
   for(let Y=-st*.3;Y<h+st;Y+=st)for(let X=-st*.3;X<w+st;X+=st){const px=X+rand(-20,20),py=Y+rand(-20,20),a=Math.atan2(py-cy,px-cx),d=Math.hypot(px-cx,py-cy);B.push({px,py,a,rot:a+Math.PI+rand(-.6,.6),s:sz*rand(.85,1.25),d:(1-d/Math.hypot(cx,cy))*.34+rand(0,.08),far:Math.max(w,h)*.95+sz})}
   B.sort(()=>Math.random()-.5);const O=Array.from({length:w<700?20:34},()=>({x:rand(0,w),y:rand(0,h),n:Object.keys(orn)[Math.random()*5|0],s:rand(54,120),d:rand(.42,.8),r:rand(-.5,.5)}));
   const back=q=>{const c1=1.4;return 1+(c1+1)*(q-1)**3+c1*(q-1)**2};let t0=performance.now(),half=false,go=0;sfx('whoosh');setTimeout(()=>sfx('grand'),420);buzz([20,40,20,40,60]);
-  await new Promise(done=>{const f=async n=>{const s=(n-t0)/1000;x.clearRect(0,0,w,h);const out=go?clamp((n-go)/950,0,1):0,e=out*out*(3-2*out);x.fillStyle=white?'#eef5fa':'#0c2c1c';x.globalAlpha=go?Math.max(0,1-out*3):clamp((s-.45)*4,0,1);x.fillRect(0,0,w,h);x.globalAlpha=1;
+  await new Promise(done=>{const f=async n=>{const s=(n-t0)/1000;x.clearRect(0,0,w,h);const out=go?clamp((n-go)/950,0,1):0,e=out*out*(3-2*out);x.fillStyle='#eef5fa';x.globalAlpha=go?Math.max(0,1-out*3):clamp((s-.45)*4,0,1);x.fillRect(0,0,w,h);x.globalAlpha=1;
     for(const b of B){const q=back(clamp((s-b.d)/.62,0,1)),dd=b.far*(1-q)+b.far*e;if(s<b.d)continue;x.save();x.translate(b.px+Math.cos(b.a)*dd,b.py+Math.sin(b.a)*dd);x.rotate(b.rot+e*1.2);x.drawImage(im,-b.s*.55,-b.s/2,b.s,b.s);x.restore()}
     for(const o of O){const q=clamp((s-o.d)/.4,0,1);if(!q)continue;const z=back(q)*o.s*(1+Math.sin(n/160+o.x)*.03),i=orn[o.n];x.save();x.translate(o.x+(o.x-cx)*e*2.6,o.y+(o.y-cy)*e*2.6+e*e*200);x.rotate(o.r+e*3);x.drawImage(i,-z/2,-z/2,z,z);x.restore()}
     if(s>1.35&&!half){half=true;mid().catch(e=>console.error(e)).then(()=>{go=performance.now()+160;setTimeout(()=>{burst(cx,cy,{n:70,v:15});burst(cx,cy,{n:40,v:14,snow:true})},160)})}

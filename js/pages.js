@@ -1,5 +1,5 @@
 // Album contents and how each page is drawn
-import {t,photo,collage,VIDEOS,bitmap,PHOTOS} from './core.js?v=1798186477';
+import {t,photo,collage,VIDEOS,bitmap,PHOTOS} from './core.js?v=1798187274';
 const K=1.35; // pages are drawn sharper than their layout units
 export const PW=960,PH=1440,VR=[.12,.05,.76,.9007]; // video window on a page: x,y,w,h as fractions (9:16)
 const vid=id=>VIDEOS.findIndex(v=>v.id===id);
@@ -18,7 +18,7 @@ export {plaid};
 function paper(x,p){const r=rng(p.i*97+7),st=p.i%5;x.fillStyle='#fffdf8';x.fillRect(0,0,PW,PH);
   if(st===1){x.fillStyle='#eaf3f9';x.fillRect(0,0,PW,PH);x.fillStyle='#fff';for(let i=0;i<120;i++){x.beginPath();x.arc(r()*PW,r()*PH,3+r()*9,0,7);x.fill()}}
   if(st===2&&p.k==='vi'){plaid(x,0,0,PW,PH,48);x.fillStyle='#fffdf8';x.fillRect(38,38,PW-76,PH-76)}
-  if(st===3){x.fillStyle='#14492f';x.fillRect(0,0,PW,PH);x.strokeStyle='rgba(255,255,255,.16)';x.lineCap='round';for(let i=0;i<26;i++){const X=r()*PW,Y=r()*PH,R=16+r()*40;x.lineWidth=R*.1;x.save();x.translate(X,Y);x.rotate(r()*2);for(let k=0;k<6;k++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-R);x.moveTo(0,-R*.5);x.lineTo(R*.25,-R*.75);x.moveTo(0,-R*.5);x.lineTo(-R*.25,-R*.75);x.stroke()}x.restore()}}
+  if(st===3){x.fillStyle='#e4f1e9';x.fillRect(0,0,PW,PH);x.strokeStyle='rgba(20,73,47,.13)';x.lineCap='round';for(let i=0;i<26;i++){const X=r()*PW,Y=r()*PH,R=16+r()*40;x.lineWidth=R*.1;x.save();x.translate(X,Y);x.rotate(r()*2);for(let k=0;k<6;k++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-R);x.moveTo(0,-R*.5);x.lineTo(R*.25,-R*.75);x.moveTo(0,-R*.5);x.lineTo(-R*.25,-R*.75);x.stroke()}x.restore()}}
   if(st===4){x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.fillStyle='#e3eef6';for(let i=-PH;i<PW;i+=64){x.beginPath();x.moveTo(i,PH);x.lineTo(i+32,PH);x.lineTo(i+32+PH,0);x.lineTo(i+PH,0);x.fill()}}return st}
 async function framed(x,n,cx,cy,w,h,rot,hits,o={}){const b=await im(o.c?collage(n):photo(n));x.save();x.translate(cx,cy);x.rotate(rot);x.shadowColor='rgba(30,45,60,.45)';x.shadowBlur=26;x.shadowOffsetY=12;x.fillStyle='#fff';const m=o.m??18,mb=o.mb??m;x.fillRect(-w/2-m,-h/2-m,w+2*m,h+m+mb);x.shadowColor='transparent';const s=Math.max(w/b.width,h/b.height),fy=o.fy??.42;x.beginPath();x.rect(-w/2,-h/2,w,h);x.clip();x.drawImage(b,-b.width*s/2,-h/2-(b.height*s-h)*fy,b.width*s,b.height*s);x.restore();hits.push({t:o.c?'c':'p',n,x0:cx-w/2-m,x1:cx+w/2+m,y0:cy-h/2-m,y1:cy+h/2+mb});
   if(o.tape){x.save();x.translate(cx,cy);x.rotate(rot);x.translate(0,-h/2-m);x.rotate(-.05);x.globalAlpha=.9;plaid(x,-75,-22,150,44,11);x.restore()}}
@@ -26,9 +26,9 @@ async function stick(x,f,cx,cy,h,rot=0){const b=await im(`img/${f}.webp`),s=h/b.
 async function garland(x,y=-26,n=9){const b=await im('img/pine.webp');for(let i=0;i<n;i++){const X=i/(n-1)*PW,d=Math.sin(i/(n-1)*Math.PI*2.99)*14;x.save();x.translate(X,y+d);x.rotate((i%2?.5:2.6)+Math.sin(i*7)*.25);x.drawImage(b,-10,-82,250,164);x.restore()}}
 const title=(x,s,cx,cy,fs,c='#c4121b')=>{x.font=`900 ${fs}px "Sansita Swashed",serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle=c;x.fillText(s,cx,cy)};
 const S=['k-A005','k-A035','k-A027','k-B104','k-A003','k-A084','k-B093'];
-export async function drawPage(i,c){const p=PAGES[i],x=c.getContext('2d');c.width=PW*K;c.height=PH*K;x.scale(K,K);const hits=[],r=rng(i*31+5);let st=paper(x,p);const dark=st===3;
+export async function drawPage(i,c){const p=PAGES[i],x=c.getContext('2d');c.width=PW*K;c.height=PH*K;x.scale(K,K);const hits=[],r=rng(i*31+5);let st=paper(x,p);const dark=false;
   if(p.k==='title'){x.fillStyle='#fffdf8';x.fillRect(0,0,PW,PH);plaid(x,0,0,PW,PH,48);x.fillStyle='#fffdf8';x.fillRect(48,48,PW-96,PH-96);await garland(x,40);title(x,'Famille',PW/2,350,186);title(x,'Ndjeudji',PW/2,520,186);title(x,t('Christmas 2026','Noël 2026'),PW/2,668,68,'#14492f');await stick(x,'fam-group',PW/2,1050,650);await stick(x,'holly',PW/2,178,120);await stick(x,'gstar',130,700,120,-.3);await stick(x,'flake',830,700,120,.2)}
-  else if(p.k==='end'){x.fillStyle='#14492f';x.fillRect(0,0,PW,PH);await garland(x,-20);title(x,'Joyeux',PW/2,410,200,'#fff3d0');title(x,'Noël',PW/2,600,200,'#fff3d0');await stick(x,'k-A075',260,1040,570,-.06);await stick(x,'k-A077',705,1040,580,.06);await stick(x,'gstar',PW/2,225,130)}
+  else if(p.k==='end'){x.fillStyle='#fffdf8';x.fillRect(0,0,PW,PH);await garland(x,-20);title(x,'Joyeux',PW/2,410,200);title(x,'Noël',PW/2,600,200);await stick(x,'k-A075',260,1040,570,-.06);await stick(x,'k-A077',705,1040,580,.06);await stick(x,'gstar',PW/2,225,130)}
   else if(p.k==='co')await framed(x,p.c,PW/2,PH/2,PW-64,(PW-64)*1.25,0,hits,{c:1,m:14});
   else if(p.k==='vi'){const [a,b,w,h]=VR;x.save();x.shadowColor='rgba(20,35,50,.5)';x.shadowBlur=30;x.shadowOffsetY=12;x.fillStyle='#fff';x.fillRect(a*PW-20,b*PH-20,w*PW+40,h*PH+40);x.restore();const q=await im(VIDEOS[p.v].poster);const s=Math.max(w*PW/q.width,h*PH/q.height);x.save();x.beginPath();x.rect(a*PW,b*PH,w*PW,h*PH);x.clip();x.drawImage(q,(a+w/2)*PW-q.width*s/2,(b+h/2)*PH-q.height*s/2,q.width*s,q.height*s);x.restore();hits.push({t:'v',n:p.v,x0:a*PW,x1:(a+w)*PW,y0:b*PH,y1:(b+h)*PH});}
   else{const w=PW-(p.first?126:72);await framed(x,p.p[0],PW/2,PH/2+(p.first?62:0),w,w*4/3,(r()-.5)*.012,hits,{m:16})}

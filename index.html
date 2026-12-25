@@ -6,6 +6,7 @@
 <meta name="claude:search" content="An interactive Christmas website for a family, set in an all-white paper-cut snow world. Visitors wipe frost off the window, spin a 3D snowy tree with photo ornaments, pull ribbons to open gifts, shake a snow globe, play a peekaboo game, make a card and flip through a green 3D Christmas album with videos on its pages. Also known as a family photo site or digital Christmas scrapbook.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#dfeef8">
 <meta name="description" content="Joyeux Noël 2026. Our photos, our album and a few surprises.">
 <meta property="og:type" content="website">
@@ -18,7 +19,8 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=1798186477">
+<link rel="stylesheet" href="site.css?v=1798187274">
+<link rel="preload" href="a/carols.mp3" as="fetch" crossorigin>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -52,7 +54,7 @@
   <div class="fam" id="fam"></div>
   <svg class="h h3l" aria-hidden="true" data-z="1" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 60Q80 6 190 46T400 26V200H0z"/></svg>
   <canvas id="frost"></canvas>
-  <div class="hint" id="hint"><span class="fg" data-fr="Frotte la vitre avec ton doigt">Wipe the frost with your finger</span><span class="ms" data-fr="Frotte la vitre avec ta souris">Wipe the frost with your mouse</span><button id="melt" data-fr="Tout faire fondre">Melt it all</button></div>
+  <div class="hint" id="hint"><button id="melt" class="btn big" data-fr="Touche pour entrer">Tap to come in</button><span class="fg" data-fr="ou frotte la vitre avec ton doigt">or wipe the frost with your finger</span><span class="ms" data-fr="ou frotte la vitre avec ta souris">or wipe the frost with your mouse</span></div>
   <p class="tap" id="tapHint" data-fr="Touche quelqu’un pour le faire sauter">Tap anyone to make them jump</p>
 </section>
 
@@ -132,6 +134,6 @@
   <div class="mc"><h2 data-fr="Surprise !">Surprise!</h2><p data-fr="Un message de Rouan">A message from Rouan</p><div class="mv"><video id="msgV" playsinline preload="none"></video><div id="msgC" hidden></div><button id="msgS" class="btn" hidden data-fr="Touche pour le son">Tap for sound</button><div class="me"><button class="btn big" id="msgR" data-fr="Revoir">Watch again</button><button class="btn" id="msgG" data-fr="Continuer la visite">Keep exploring</button></div><div class="mp"><i id="msgP"></i></div></div><button id="msgX" class="btn sq" aria-label="Close">×</button></div></dialog>
 
 <canvas id="wipe" aria-hidden="true"></canvas>
-<script type="module" src="js/app.js?v=1798186477"></script>
+<script type="module" src="js/app.js?v=1798187274"></script>
 </body>
 </html>

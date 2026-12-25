@@ -1,5 +1,5 @@
 // Video reel: the centred clip plays by itself, tap for sound
-import {$,VIDEOS,sfx,buzz,earn,t,near,RM} from './core.js?v=1798186477';
+import {$,VIDEOS,sfx,buzz,earn,t,near,RM} from './core.js?v=1798187274';
 const r=$('#reel');r.innerHTML=VIDEOS.map((v,i)=>`<button class="vid" aria-label="Video ${i+1}"><video muted loop playsinline preload="none" poster="${v.poster}"></video><span></span></button>`).join('');
 let cur=-1,on=false,sound=false,n=0;const lab=()=>[...r.children].forEach((b,i)=>b.lastChild.textContent=i===cur&&sound?t('Sound on','Son activé'):t('Tap for sound','Touche pour le son'));
 function pick(){const m=r.scrollLeft+r.clientWidth/2;let b=0,q=1e9;[...r.children].forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-m);if(d<q){q=d;b=i}});if(b!==cur){cur=b;sound=false;if(++n>3)earn('films')}play()}

@@ -1,5 +1,5 @@
 // Frosted window: wipe it with a finger, then the family jumps when tapped
-import {$,RM,sfx,buzz,burst,earn,clamp,t} from './core.js?v=1798186477';
+import {$,RM,sfx,buzz,burst,earn,clamp,t,musicPlaying,musicWanted} from './core.js?v=1798187274';
 const home=$('#home'),cv=$('#frost'),x=cv.getContext('2d'),fam=$('#fam');
 // [file, left %, bottom %, width %, z, name, tilt]
 const PEOPLE=[['fam-l',-4,61,30,0,-4],['fam-group',13,17,76,1,3],['k-A003',-1,0,46,3,-5],['fam-s2',47,-1,54,2,5]];
@@ -18,13 +18,16 @@ export function melt(quiet){if(!live)return;live=false;cv.classList.add('gone');
 const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 let user=false,sn=0;
 cv.addEventListener('pointerdown',e=>{user=true;cv.setPointerCapture(e.pointerId);last=pt(e);dab(...last);sfx('snow')});
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons&&!last)last=null;if(!last){if(e.pointerType==='mouse'){last=pt(e);user=true}return}const p=pt(e);line(last,p);last=p;drip(...p);if(++sn%14===0){sfx('snow');buzz(4)}if(cleared/(GW*GH)>.4)melt()});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons&&!last)last=null;if(!last){if(e.pointerType==='mouse'){last=pt(e);user=true}return}const p=pt(e);line(last,p);last=p;drip(...p);if(++sn%14===0){sfx('snow');buzz(4)}if(cleared/(GW*GH)>.4){if(e.pointerType==='touch'&&musicWanted()&&!musicPlaying())$('#hint').classList.add('go');else melt()}});
+// a clean tap anywhere clears the window. Phones only allow sound after a tap, never after a wipe
+let dn=[0,0];cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY]});cv.addEventListener('click',e=>{if(Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<14)melt()});
 cv.addEventListener('pointerup',()=>last=null);cv.addEventListener('pointerleave',()=>last=null);
 $('#melt').onclick=()=>melt();addEventListener('meltnow',()=>melt(true));addEventListener('wheel',()=>scrollY>20&&melt(true),{passive:true});
 // the first strokes wipe themselves so faces show straight away
 function auto(){const P=[[.1,.47],[.86,.43],[.14,.56],[.9,.54],[.2,.65],[.74,.64]].map(([a,b],i)=>W>H?[W*(i%2?.95:.52),H*(.15+i*.085)]:[W*a,H*b]);if(RM){for(let i=1;i<P.length;i++)line(P[i-1],P[i],.8);return}let i=1,k=0,a=P[0];const st=()=>{if(!live||user||i>=P.length)return;k+=.085;const e=Math.min(1,k),q=[P[i-1][0]+(P[i][0]-P[i-1][0])*e,P[i-1][1]+(P[i][1]-P[i-1][1])*e+Math.sin(e*6)*8];line(a,q,.8);a=q;if(e===1){drip(...q);i++;k=0}requestAnimationFrame(st)};setTimeout(st,450)}
 layout();img=new Image;img.onload=()=>{if(!live)return;layout();auto();dripTick()};img.src='img/frost.webp';
-let rw=innerWidth;addEventListener('resize',()=>{if(live&&Math.abs(innerWidth-rw)>40){rw=innerWidth;layout();auto()}});
+// Safari can run this before the styles are in, so the pane is measured again whenever its real size arrives
+new ResizeObserver(()=>{if(live&&(Math.abs(home.clientWidth-W)>2||Math.abs(home.clientHeight-H)>2)){layout();if(!user)auto()}}).observe(home);
 // paper layers shift with the pointer and scroll
 if(!RM){addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;home.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));home.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});addEventListener('scroll',()=>{if(scrollY<innerHeight*1.1)home.style.setProperty('--sy',(-scrollY*.18).toFixed(1))},{passive:true})}
 for(const e of home.querySelectorAll('[data-z]'))e.style.setProperty('--z',e.dataset.z);

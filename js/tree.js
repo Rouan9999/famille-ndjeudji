@@ -1,6 +1,6 @@
 // 3D snow-flocked tree with the 46 photos as glass ornaments
-import * as T from './three.module.min.js?v=1798186477';
-import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,RM,bitmap} from './core.js?v=1798186477';
+import * as T from './three.module.min.js?v=1798187274';
+import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,RM,bitmap} from './core.js?v=1798187274';
 const cv=$('#treeC'),sec=$('#tree');
 let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch{$('#treeL').textContent=t('This phone cannot show the 3D tree. The album has every photo.','Ce téléphone ne peut pas afficher le sapin 3D. L’album contient toutes les photos.')}
 if(R)start();
@@ -41,7 +41,7 @@ async function start(){
  // fairy lights
  const LN=230,lp=new Float32Array(LN*3),ls=new Float32Array(LN);for(let i=0;i<LN;i++){const f=i/LN,y=.2+(H-.35)*f,a=f*6.283*9,q=rad(y)+.1;lp.set([Math.cos(a)*q,y+Math.sin(a*3)*.05,Math.sin(a)*q],i*3);ls[i]=r()}
  const lg=new T.BufferGeometry;lg.setAttribute('position',new T.BufferAttribute(lp,3));lg.setAttribute('aS',new T.BufferAttribute(ls,1));const LU={on:{value:0},time:U.time,px:{value:1}};
- const lm=new T.ShaderMaterial({uniforms:LU,transparent:true,depthWrite:false,vertexShader:`attribute float aS;uniform float on,time,px;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vA=mix(.55,.6+.4*sin(time*2.5+aS*40.),on);gl_Position=projectionMatrix*m;gl_PointSize=px*mix(.075,.42,on)*(.8+aS*.5)/-m.z;}`,fragmentShader:`uniform float on;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float c=smoothstep(mix(1.,.24,on),mix(.7,.05,on),d);float h=pow(max(0.,1.-d),2.4)*on;vec3 k=mix(vec3(.95,.72,.25),vec3(1.,.95,.78),c*on);k=mix(k,vec3(1.,.72,.26),(1.-c)*on);gl_FragColor=vec4(k,(c+h*.8)*vA);}`});G.add(new T.Points(lg,lm));
+ const lm=new T.ShaderMaterial({uniforms:LU,transparent:true,depthWrite:false,vertexShader:`attribute float aS;uniform float on,time,px;varying float vA;varying vec3 vK;void main(){float q=fract(aS*7.3);vK=q<.3?vec3(.93,.1,.13):q<.58?vec3(1.,.7,.1):q<.8?vec3(.08,.62,.27):vec3(.12,.45,.95);vec4 m=modelViewMatrix*vec4(position,1.);vA=mix(.55,.6+.4*sin(time*2.5+aS*40.),on);gl_Position=projectionMatrix*m;gl_PointSize=px*mix(.075,.5,on)*(.8+aS*.5)/-m.z;}`,fragmentShader:`uniform float on;varying float vA;varying vec3 vK;void main(){float d=length(gl_PointCoord-.5)*2.;float c=smoothstep(mix(1.,.24,on),mix(.7,.05,on),d);float h=pow(max(0.,1.-d),2.4)*on;vec3 k=mix(vec3(.95,.72,.25),mix(vK,vec3(1.),c*.35),on);gl_FragColor=vec4(k,min(1.,c+h*.75)*vA);}`});G.add(new T.Points(lg,lm));
  // star
  const sh=new T.Shape;for(let i=0;i<10;i++){const q=i%2?.17:.42,a=Math.PI/2+i*Math.PI/5;i?sh.lineTo(Math.cos(a)*q,Math.sin(a)*q):sh.moveTo(Math.cos(a)*q,Math.sin(a)*q)}const star=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.09,bevelSize:.05,bevelThickness:.06,bevelSegments:2}),new T.MeshPhongMaterial({color:0xf0b93a,emissive:0x6b4300,shininess:120}));star.position.y=H+.28;G.add(star);
  // ground shadow and loose snow that shakes off when you spin fast
@@ -49,10 +49,10 @@ async function start(){
  const FN=170,fp=new Float32Array(FN*3).fill(-99),fv=[];const fg=new T.BufferGeometry;fg.setAttribute('position',new T.BufferAttribute(fp,3));const fm=new T.PointsMaterial({color:0xffffff,size:.085,transparent:true,opacity:.95});const fpt=new T.Points(fg,fm);fpt.frustumCulled=false;S.add(fpt);let fi=0;for(let i=0;i<FN;i++)fv.push([0,0,0]);
  const shed=(q,v)=>{for(let i=0;i<q;i++){const y=Math.random()*H*.9,a=Math.random()*6.283,w=rad(y)+.1;fp.set([Math.cos(a)*w,y,Math.sin(a)*w],fi*3);fv[fi]=[-Math.sin(a)*v*.03+Math.cos(a)*.012,.01,Math.cos(a)*v*.03+Math.sin(a)*.012];fi=(fi+1)%FN}};
  let W,HH,rot=0,vel=.004,on=0,want=0,drag=null,zoom=0,zt=0,hist=0,spun=0;
- const size=()=>{W=cv.clientWidth;HH=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W<700?1.75:1.6));R.setSize(W,HH,false);C.aspect=W/HH;const top=W>HH?.335:.27,fitH=8.7/(1-top),fitW=5.35/C.aspect;C.userData.d=Math.max(fitH*.92,fitW)/2/Math.tan(Math.PI/12);C.updateProjectionMatrix();LU.px.value=HH*R.getPixelRatio()/2/Math.tan(Math.PI/12)};size();new ResizeObserver(size).observe(cv);
+ const size=()=>{W=cv.clientWidth;HH=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W<700?1.75:1.6));R.setSize(W,HH,false);C.aspect=W/HH;const top=W>HH?.335:HH<760?.33:.27,fitH=8.7/(1-top),fitW=5.35/C.aspect;C.userData.d=Math.max(fitH*.92,fitW)/2/Math.tan(Math.PI/12);C.updateProjectionMatrix();LU.px.value=HH*R.getPixelRatio()/2/Math.tan(Math.PI/12)};size();new ResizeObserver(size).observe(cv);
  const front=(X,Y)=>{let best=null,bd=1e9;G.updateMatrixWorld();B.forEach((b,i)=>{V.set(pos[i*3],pos[i*3+1],pos[i*3+2]).applyMatrix4(G.matrixWorld);const f=(V.x*C.position.x+V.z*C.position.z)/Math.hypot(V.x,V.z)/Math.hypot(C.position.x,C.position.z);if(f<.12)return;const z=C.position.distanceTo(V);V.project(C);const px=(V.x+1)/2*W,py=(1-V.y)/2*HH,rr=Math.max(24,b.k/z*HH/2/Math.tan(Math.PI/12)*1.12),q=Math.hypot(px-X,py-Y);if(q<rr&&q/rr+z*.05<bd){bd=q/rr+z*.05;best={i,px,py}}});return best};
  const starHit=(X,Y)=>{V.set(0,H+.28,0).applyMatrix4(G.matrixWorld).project(C);return Math.hypot((V.x+1)/2*W-X,(1-V.y)/2*HH-Y)<44};
- const light=()=>{want=want?0:1;sec.classList.toggle('lit',!!want);$('#light span').dataset.en=want?'Back to snow':'Light the tree';$('#light span').dataset.fr=want?'Retour à la neige':'Allumer le sapin';$('#light span').textContent=t($('#light span').dataset.en,$('#light span').dataset.fr);if(want){sfx('grand');buzz([20,60,20,60,40]);burst(W/2,HH*.3,{n:60,v:12});earn('tree')}else sfx('tap')};
+ const light=()=>{want=want?0:1;sec.classList.toggle('lit',!!want);$('#light span').dataset.en=want?'Turn the lights off':'Light the tree';$('#light span').dataset.fr=want?'Éteindre le sapin':'Allumer le sapin';$('#light span').textContent=t($('#light span').dataset.en,$('#light span').dataset.fr);if(want){sfx('grand');buzz([20,60,20,60,40]);burst(W/2,HH*.3,{n:60,v:12});earn('tree')}else sfx('tap')};
  $('#light').onclick=light;
  cv.addEventListener('pointerdown',e=>{drag={x:e.offsetX,y:e.offsetY,x0:e.offsetX,t:performance.now()};vel=0;if(e.pointerType!=='touch')cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointermove',e=>{if(!drag)return;const d=e.offsetX-drag.x;drag.x=e.offsetX;vel=vel*.4+d/W*3.4*.6;rot+=d/W*3.4;spun+=Math.abs(d)});
@@ -61,7 +61,7 @@ async function start(){
  cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')vel-=.05;if(e.key==='ArrowRight')vel+=.05});
  let pv=0;const frame=(dt,now)=>{const k=dt*60;if(!drag){rot+=vel*k;vel=lerp(vel,RM?0:.0035,.03*k)}const acc=vel-pv;pv=vel;U.sw.value=clamp(U.sw.value*.93-acc*3.2,-.55,.55);if(Math.abs(vel)>.05&&Math.random()<.6)shed(3,vel*10);
   for(let i=0;i<FN;i++){if(fp[i*3+1]<-1)continue;const f=fv[i];f[1]-=.0016*k;fp[i*3]+=f[0]*k;fp[i*3+1]+=f[1]*k;fp[i*3+2]+=f[2]*k;if(fp[i*3+1]<-.5)fp[i*3+1]=-99}fg.attributes.position.needsUpdate=true;
-  on=lerp(on,want,.045*k);LU.on.value=on;U.night.value=on;U.time.value=now/1000;bm.color.setRGB(lerp(1,.34,on),lerp(1,.44,on),lerp(1,.66,on));core.material.color.setRGB(lerp(.33,.05,on),lerp(.48,.1,on),lerp(.4,.14,on));gr.material.opacity=1-on*.6;star.material.emissive.setRGB(lerp(.42,1,on),lerp(.26,.62,on),lerp(0,.15,on));sun.intensity=lerp(2.2,1,on);
+  on=lerp(on,want,.045*k);LU.on.value=on;U.time.value=now/1000;bm.color.setRGB(1,lerp(1,.965,on),lerp(1,.88,on));star.material.emissive.setRGB(lerp(.42,1,on),lerp(.26,.62,on),lerp(0,.15,on));
   star.rotation.y=now/1400;zoom=lerp(zoom,zt,.12*k);G.rotation.y=rot;const d=C.userData.d*(1-zoom*.08);C.position.set(0,H*.66+d*.12,d);C.lookAt(0,H*.5+(W>HH?.85:.5),0);R.render(S,C)};
  $('#treeL').remove();window.__tree={frame,light,set:(a,b)=>{rot=a;on=want=b}};
  whileVisible(cv,frame);frame(.016,0);

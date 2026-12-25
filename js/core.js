@@ -33,21 +33,24 @@ export function sfx(k){if(!audio())return;const n=ac.currentTime;
   else if(k==='grand')[['C4','G4','E5','C6'],['F4','A4','C5','F5'],['G4','B4','D5','G5'],['C4','E5','G5','C6','E6']].forEach((ch,i)=>ch.forEach((x,j)=>bell(hz(x),n+i*.42+j*.045,2.4,.14)))}
 // Carols: on by default, from the first touch (phones allow no sound before that). They drop to half while a video has sound.
 // An audio file rather than synthesised sound, because iPhones mute the latter when the ring switch is off.
-const FULL=.6;let mu,fixed=false,live=false,duck=false,low=null,buf,fade=0;musicOn=true;
-const snd=$('#snd');snd.setAttribute('aria-pressed',true);
-function make(){if(mu)return;mu=new Audio('a/carols.m4a');mu.loop=true;mu.preload='auto';mu.volume=FULL;fixed=Math.abs(mu.volume-FULL)>.01}
+const FULL=.6,AU='a/carols.mp3';let mu,fixed=false,live=false,duck=false,low=null,buf,fade=0;musicOn=true;
+const snd=$('#snd');const paint=()=>snd.setAttribute('aria-pressed',musicOn&&live);paint();
+// fetched straight away, so the very first tap has the whole song ready
+const song=fetch(AU,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()});song.catch(()=>{});
+function make(){if(mu)return;mu=new Audio(AU);mu.loop=true;mu.preload='auto';mu.volume=FULL;fixed=Math.abs(mu.volume-FULL)>.01;let blob='';mu.addEventListener('error',()=>{if(blob&&mu.src===blob){mu.src=AU;if(musicOn&&!document.hidden)sync()}});song.then(b=>{if(mu.paused&&!live){blob=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));mu.src=blob}}).catch(()=>{})}
 function ramp(to){clearInterval(fade);fade=setInterval(()=>{const d=to-mu.volume;if(Math.abs(d)<.03){mu.volume=to;clearInterval(fade)}else mu.volume=clamp(mu.volume+d*.25,0,1)},40)}
 // iPhones ignore volume on audio elements, so there the quiet version is mixed by hand
-async function quiet(at){if(!audio())return;const me=low={at,t:0,src:null};try{buf??=await fetch('a/carols.m4a').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n)))}catch{return}if(low!==me)return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;n.loop=true;g.gain.value=.5;n.connect(g).connect(ac.destination);n.start(0,at%buf.duration);me.src=n;me.t=ac.currentTime}
+async function quiet(at){if(!audio())return;const me=low={at,t:0,src:null};try{buf??=await song.then(b=>new Promise((y,n)=>ac.decodeAudioData(b.slice(0),y,n)))}catch{return}if(low!==me)return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;n.loop=true;g.gain.value=.5;n.connect(g).connect(ac.destination);n.start(0,at%buf.duration);me.src=n;me.t=ac.currentTime}
 function unquiet(){if(!low)return;const l=low;low=null;if(l.src){try{l.src.stop()}catch{}mu.currentTime=(l.at+ac.currentTime-l.t)%buf.duration}}
 function sync(){make();if(!musicOn||document.hidden){unquiet();mu.pause();return}
   if(duck&&fixed){if(!low){const at=mu.currentTime;mu.pause();if(live)quiet(at)}return}
-  unquiet();if(!fixed)ramp(duck?FULL/2:FULL);if(mu.paused)return mu.play().then(()=>{live=true;for(const e of WAKE)removeEventListener(e,wake,true)}).catch(()=>{})}
-export function music(on){musicOn=on;snd.setAttribute('aria-pressed',on);try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch{}return sync()}
+  unquiet();if(!fixed)ramp(duck?FULL/2:FULL);if(mu.paused)return mu.play().then(()=>{live=true;arm(false);paint()}).catch(e=>{if(e.name==='NotAllowedError'){live=false;arm(true);paint()}})}
+export function music(on){musicOn=on;paint();try{const a=navigator.audioSession,k=on?'playback':'auto';if(a&&a.type!==k)a.type=k}catch{}return sync()}
+export const musicWanted=()=>musicOn;
 export const musicPlaying=()=>musicOn&&live;
 const WAKE=['touchend','pointerup','click','keydown'];function wake(e){if(live||!musicOn||e.target.closest?.('#snd'))return;music(true)}
-for(const e of WAKE)addEventListener(e,wake,true);
-if(document.readyState==='complete')music(true);else addEventListener('load',()=>{if(!live)music(true)});
+function arm(on){for(const e of WAKE)(on?addEventListener:removeEventListener)(e,wake,true)}arm(true);
+make();music(true);
 document.addEventListener('visibilitychange',()=>{if(live)sync()});
 // is any video on the page playing out loud?
 function listen(){const d=[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted&&!v.ended);if(d!==duck){duck=d;if(live)sync()}else if(live&&musicOn&&!duck&&mu.paused&&!document.hidden)sync()}
