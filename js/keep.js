@@ -10,7 +10,8 @@ const file=o=>o.p??=fetch(o.u).then(r=>{if(!r.ok)throw Error(r.status);return r.
 const phone=matchMedia('(pointer:coarse)').matches;
 const can=phone&&!!navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File([new Uint8Array(4)],'a.jpg',{type:'image/jpeg'})]})}catch{return false}})();
 const STEP=/Android/i.test(navigator.userAgent)?10:50; // Android shares ten files at a time
-const down=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+let dl;const down=async(b,n)=>{dl??=window.claude?.use?.('downloads')??null;if(dl)try{const d=await dl;if(d){await d.save({filename:n,data:b});return}}catch{}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 async function send(files){try{await navigator.share({files});return 1}catch(e){if(e.name==='AbortError')return 0;if(e.name==='NotAllowedError')return -1;for(const f of files)down(f,f.name);return 1}}
 // a small uncompressed zip, built in the browser
 const CT=(()=>{const c=new Uint32Array(256);for(let i=0;i<256;i++){let x=i;for(let k=0;k<8;k++)x=x&1?0xedb88320^x>>>1:x>>>1;c[i]=x}return c})();
