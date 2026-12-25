@@ -1,7 +1,7 @@
 // The green book: sits on the page under the title, or fills the screen after a Christmas transition. One tap unwraps it
-import * as T from './three.module.min.js?v=1798187274';
-import {$,$$,clamp,lerp,rand,t,sfx,buzz,burst,earn,RM,pauseAll,openPhoto,openCollage,VIDEOS,bitmap} from './core.js?v=1798187274';
-import {PAGES,CH,PW,PH,VR,drawPage,drawCover,plaid} from './pages.js?v=1798187274';
+import * as T from './three.module.min.js?v=1798187524';
+import {$,$$,clamp,lerp,rand,t,sfx,buzz,burst,earn,RM,pauseAll,openPhoto,openCollage,VIDEOS,bitmap} from './core.js?v=1798187524';
+import {PAGES,CH,PW,PH,VR,drawPage,drawCover,plaid} from './pages.js?v=1798187524';
 const A=$('#album'),cv=$('#bookC'),AR=PH/PW;let R,S,C,ready=null,state='wrapped',open=false,full=false,vis=false,back=0,slid=0,worse=0,slow=0,W,H,wide=false,raf=0,last=0;
 let leaves=[],k=0,cover={p:0,v:0,t:0},bow={x:0,y:0,o:1,fly:0},tilt=[0,0],tt=[0,0],anim=0,play=0,flips=0,quiet=0;
 

@@ -1,5 +1,5 @@
 // Frosted window: wipe it with a finger, then the family jumps when tapped
-import {$,RM,sfx,buzz,burst,earn,clamp,t,musicPlaying,musicWanted} from './core.js?v=1798187274';
+import {$,RM,sfx,buzz,burst,earn,clamp,t,musicPlaying,musicWanted} from './core.js?v=1798187524';
 const home=$('#home'),cv=$('#frost'),x=cv.getContext('2d'),fam=$('#fam');
 // [file, left %, bottom %, width %, z, name, tilt]
 const PEOPLE=[['fam-l',-4,61,30,0,-4],['fam-group',13,17,76,1,3],['k-A003',-1,0,46,3,-5],['fam-s2',47,-1,54,2,5]];

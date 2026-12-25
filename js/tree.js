@@ -1,6 +1,6 @@
 // 3D snow-flocked tree with the 46 photos as glass ornaments
-import * as T from './three.module.min.js?v=1798187274';
-import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,RM,bitmap} from './core.js?v=1798187274';
+import * as T from './three.module.min.js?v=1798187524';
+import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,RM,bitmap} from './core.js?v=1798187524';
 const cv=$('#treeC'),sec=$('#tree');
 let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch{$('#treeL').textContent=t('This phone cannot show the 3D tree. The album has every photo.','Ce téléphone ne peut pas afficher le sapin 3D. L’album contient toutes les photos.')}
 if(R)start();
@@ -49,7 +49,7 @@ async function start(){
  const FN=170,fp=new Float32Array(FN*3).fill(-99),fv=[];const fg=new T.BufferGeometry;fg.setAttribute('position',new T.BufferAttribute(fp,3));const fm=new T.PointsMaterial({color:0xffffff,size:.085,transparent:true,opacity:.95});const fpt=new T.Points(fg,fm);fpt.frustumCulled=false;S.add(fpt);let fi=0;for(let i=0;i<FN;i++)fv.push([0,0,0]);
  const shed=(q,v)=>{for(let i=0;i<q;i++){const y=Math.random()*H*.9,a=Math.random()*6.283,w=rad(y)+.1;fp.set([Math.cos(a)*w,y,Math.sin(a)*w],fi*3);fv[fi]=[-Math.sin(a)*v*.03+Math.cos(a)*.012,.01,Math.cos(a)*v*.03+Math.sin(a)*.012];fi=(fi+1)%FN}};
  let W,HH,rot=0,vel=.004,on=0,want=0,drag=null,zoom=0,zt=0,hist=0,spun=0;
- const size=()=>{W=cv.clientWidth;HH=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W<700?1.75:1.6));R.setSize(W,HH,false);C.aspect=W/HH;const top=W>HH?.335:HH<760?.33:.27,fitH=8.7/(1-top),fitW=5.35/C.aspect;C.userData.d=Math.max(fitH*.92,fitW)/2/Math.tan(Math.PI/12);C.updateProjectionMatrix();LU.px.value=HH*R.getPixelRatio()/2/Math.tan(Math.PI/12)};size();new ResizeObserver(size).observe(cv);
+ const size=()=>{W=cv.clientWidth;HH=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W<700?1.75:1.6));R.setSize(W,HH,false);C.aspect=W/HH;const top=W>HH?.335:HH<760?.37:.27,fitH=8.7/(1-top),fitW=5.35/C.aspect;C.userData.d=Math.max(fitH*.92,fitW)/2/Math.tan(Math.PI/12);C.updateProjectionMatrix();LU.px.value=HH*R.getPixelRatio()/2/Math.tan(Math.PI/12)};size();new ResizeObserver(size).observe(cv);
  const front=(X,Y)=>{let best=null,bd=1e9;G.updateMatrixWorld();B.forEach((b,i)=>{V.set(pos[i*3],pos[i*3+1],pos[i*3+2]).applyMatrix4(G.matrixWorld);const f=(V.x*C.position.x+V.z*C.position.z)/Math.hypot(V.x,V.z)/Math.hypot(C.position.x,C.position.z);if(f<.12)return;const z=C.position.distanceTo(V);V.project(C);const px=(V.x+1)/2*W,py=(1-V.y)/2*HH,rr=Math.max(24,b.k/z*HH/2/Math.tan(Math.PI/12)*1.12),q=Math.hypot(px-X,py-Y);if(q<rr&&q/rr+z*.05<bd){bd=q/rr+z*.05;best={i,px,py}}});return best};
  const starHit=(X,Y)=>{V.set(0,H+.28,0).applyMatrix4(G.matrixWorld).project(C);return Math.hypot((V.x+1)/2*W-X,(1-V.y)/2*HH-Y)<44};
  const light=()=>{want=want?0:1;sec.classList.toggle('lit',!!want);$('#light span').dataset.en=want?'Turn the lights off':'Light the tree';$('#light span').dataset.fr=want?'Éteindre le sapin':'Allumer le sapin';$('#light span').textContent=t($('#light span').dataset.en,$('#light span').dataset.fr);if(want){sfx('grand');buzz([20,60,20,60,40]);burst(W/2,HH*.3,{n:60,v:12});earn('tree')}else sfx('tap')};
