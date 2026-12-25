@@ -1,7 +1,7 @@
 // The green book: sits on the page under the title, or fills the screen after a Christmas transition. One tap unwraps it
-import * as T from './three.module.min.js?v=1798186014';
-import {$,$$,clamp,lerp,rand,t,sfx,buzz,burst,earn,RM,music,musicPlaying,pauseAll,openPhoto,openCollage,VIDEOS,bitmap} from './core.js?v=1798186014';
-import {PAGES,CH,PW,PH,VR,drawPage,drawCover,plaid} from './pages.js?v=1798186014';
+import * as T from './three.module.min.js?v=1798186477';
+import {$,$$,clamp,lerp,rand,t,sfx,buzz,burst,earn,RM,pauseAll,openPhoto,openCollage,VIDEOS,bitmap} from './core.js?v=1798186477';
+import {PAGES,CH,PW,PH,VR,drawPage,drawCover,plaid} from './pages.js?v=1798186477';
 const A=$('#album'),cv=$('#bookC'),AR=PH/PW;let R,S,C,ready=null,state='wrapped',open=false,full=false,vis=false,back=0,slid=0,worse=0,slow=0,W,H,wide=false,raf=0,last=0;
 let leaves=[],k=0,cover={p:0,v:0,t:0},bow={x:0,y:0,o:1,fly:0},tilt=[0,0],tt=[0,0],anim=0,play=0,flips=0,quiet=0;
 
@@ -96,7 +96,7 @@ const up=e=>{if(!dr)return;const d=dr;dr=null;const dx=e.offsetX-d.x,mv=Math.hyp
   if(tap&&state==='open')tapAt(e.offsetX,e.offsetY)};
 cv.addEventListener('click',()=>{if(state==='wrapped')untie()});cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function tapAt(X,Y){const w=world(X,Y);if(!w)return;const right=w.x>=0,i=wide?(right?2*k:2*k-1):k,u=(right?w.x:1+w.x)*PW,v=(.5-w.y/AR)*PH;const e=tc.get(i),h=[...(e?.hits||[])].reverse().find(h=>u>h.x0&&u<h.x1&&v>h.y0&&v<h.y1);
-  if(h&&u>PW*.06&&u<PW*.94){sfx('tap');buzz(9);if(h.t==='p')openPhoto(h.n);else if(h.t==='c')openCollage(h.n);else{const o=vidFor(i);const on=o.e.muted;for(const q of vids.values())q.e.muted=true;o.e.muted=!on;soundOn=on?i:-1;if(on&&musicPlaying())music(false);o.e.play().catch(()=>{});name()}return}
+  if(h&&u>PW*.06&&u<PW*.94){sfx('tap');buzz(9);if(h.t==='p')openPhoto(h.n);else if(h.t==='c')openCollage(h.n);else{const o=vidFor(i);const on=o.e.muted;for(const q of vids.values())q.e.muted=true;o.e.muted=!on;soundOn=on?i:-1;o.e.play().catch(()=>{});name()}return}
   flip(right&&(wide||u>PW*.5)?1:-1)}
 cv.addEventListener('wheel',e=>{if(!full||state!=='open'||Math.abs(e.deltaX)+Math.abs(e.deltaY)<18||performance.now()-quiet<420)return;quiet=performance.now();flip((Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)>0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{if(!full||$('dialog[open]')||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||(full&&e.key===' ')){e.preventDefault();state==='wrapped'?untie():state==='ready'?openCover():flip(1)}if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}if(e.key==='Escape'&&full)closeAlbum()});
@@ -106,7 +106,7 @@ function openCover(){if(state!=='ready')return;state='open';open=true;place();co
 // ---------- autoplay
 function stopPlay(){if(!play)return;clearTimeout(play);play=0;$('#aPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}
 function runPlay(){const vi=PAGES[page()].k==='vi'||(wide&&PAGES[2*k-1]?.k==='vi');play=setTimeout(()=>{if($('dialog[open]')){runPlay();return}if(!flip(1)){stopPlay();return}runPlay()},vi?6500:2300)}
-$('#aPlay').onclick=()=>{if(play){stopPlay();return}$('#aPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>';if(!musicPlaying())music(true);if(!flip(1))goto(0);runPlay()};
+$('#aPlay').onclick=()=>{if(play){stopPlay();return}$('#aPlay').innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>';if(!flip(1))goto(0);runPlay()};
 
 // ---------- frame
 const start=()=>{last=performance.now();raf||=requestAnimationFrame(frame)};

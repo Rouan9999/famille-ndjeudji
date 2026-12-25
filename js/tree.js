@@ -1,6 +1,6 @@
 // 3D snow-flocked tree with the 46 photos as glass ornaments
-import * as T from './three.module.min.js?v=1798186014';
-import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,music,musicPlaying,RM,bitmap} from './core.js?v=1798186014';
+import * as T from './three.module.min.js?v=1798186477';
+import {$,PHOTOS,openPhoto,sfx,buzz,burst,earn,whileVisible,clamp,lerp,t,RM,bitmap} from './core.js?v=1798186477';
 const cv=$('#treeC'),sec=$('#tree');
 let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch{$('#treeL').textContent=t('This phone cannot show the 3D tree. The album has every photo.','Ce téléphone ne peut pas afficher le sapin 3D. L’album contient toutes les photos.')}
 if(R)start();
@@ -52,7 +52,7 @@ async function start(){
  const size=()=>{W=cv.clientWidth;HH=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,W<700?1.75:1.6));R.setSize(W,HH,false);C.aspect=W/HH;const top=W>HH?.335:.27,fitH=8.7/(1-top),fitW=5.35/C.aspect;C.userData.d=Math.max(fitH*.92,fitW)/2/Math.tan(Math.PI/12);C.updateProjectionMatrix();LU.px.value=HH*R.getPixelRatio()/2/Math.tan(Math.PI/12)};size();new ResizeObserver(size).observe(cv);
  const front=(X,Y)=>{let best=null,bd=1e9;G.updateMatrixWorld();B.forEach((b,i)=>{V.set(pos[i*3],pos[i*3+1],pos[i*3+2]).applyMatrix4(G.matrixWorld);const f=(V.x*C.position.x+V.z*C.position.z)/Math.hypot(V.x,V.z)/Math.hypot(C.position.x,C.position.z);if(f<.12)return;const z=C.position.distanceTo(V);V.project(C);const px=(V.x+1)/2*W,py=(1-V.y)/2*HH,rr=Math.max(24,b.k/z*HH/2/Math.tan(Math.PI/12)*1.12),q=Math.hypot(px-X,py-Y);if(q<rr&&q/rr+z*.05<bd){bd=q/rr+z*.05;best={i,px,py}}});return best};
  const starHit=(X,Y)=>{V.set(0,H+.28,0).applyMatrix4(G.matrixWorld).project(C);return Math.hypot((V.x+1)/2*W-X,(1-V.y)/2*HH-Y)<44};
- const light=()=>{want=want?0:1;sec.classList.toggle('lit',!!want);$('#light span').dataset.en=want?'Back to snow':'Light the tree';$('#light span').dataset.fr=want?'Retour à la neige':'Allumer le sapin';$('#light span').textContent=t($('#light span').dataset.en,$('#light span').dataset.fr);if(want){sfx('grand');buzz([20,60,20,60,40]);burst(W/2,HH*.3,{n:60,v:12});earn('tree');if(!musicPlaying())setTimeout(()=>want&&music(true),1900)}else sfx('tap')};
+ const light=()=>{want=want?0:1;sec.classList.toggle('lit',!!want);$('#light span').dataset.en=want?'Back to snow':'Light the tree';$('#light span').dataset.fr=want?'Retour à la neige':'Allumer le sapin';$('#light span').textContent=t($('#light span').dataset.en,$('#light span').dataset.fr);if(want){sfx('grand');buzz([20,60,20,60,40]);burst(W/2,HH*.3,{n:60,v:12});earn('tree')}else sfx('tap')};
  $('#light').onclick=light;
  cv.addEventListener('pointerdown',e=>{drag={x:e.offsetX,y:e.offsetY,x0:e.offsetX,t:performance.now()};vel=0;if(e.pointerType!=='touch')cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointermove',e=>{if(!drag)return;const d=e.offsetX-drag.x;drag.x=e.offsetX;vel=vel*.4+d/W*3.4*.6;rot+=d/W*3.4;spun+=Math.abs(d)});

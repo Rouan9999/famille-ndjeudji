@@ -1,5 +1,5 @@
 // Card maker: one canvas, stickers you drag, pinch and turn, saved as a picture
-import {$,PHOTOS,photo,pad,bitmap,sfx,buzz,earn,clamp,near,t,burst} from './core.js?v=1798186014';
+import {$,PHOTOS,photo,pad,bitmap,sfx,buzz,earn,clamp,near,t,burst} from './core.js?v=1798186477';
 const cv=$('#cardC'),x=cv.getContext('2d'),W=1080,H=1350,cache={};let bg=null,bgi=1,items=[],sel=null,ready=false;
 const BG=[1,4,6,12,19,23,25,31,38,40,45,46],ST=['hat','holly','gstar','flake','ball','ballg','b-m','b-d','b-e','b-c','b-s','b-y','b-l','k-A075','k-A035','k-A005','k-A084','k-B104'];
 const load=u=>cache[u]??=bitmap(u);

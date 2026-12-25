@@ -31,12 +31,27 @@ export function sfx(k){if(!audio())return;const n=ac.currentTime;
   else if(k==='jump'){const o=ac.createOscillator(),e=ac.createGain();o.frequency.setValueAtTime(280,n);o.frequency.exponentialRampToValueAtTime(760,n+.16);e.gain.setValueAtTime(.16,n);e.gain.exponentialRampToValueAtTime(.001,n+.24);o.connect(e).connect(master);o.start(n);o.stop(n+.25)}
   else if(k==='bad'){const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(180,n);o.frequency.linearRampToValueAtTime(90,n+.25);e.gain.setValueAtTime(.3,n);e.gain.exponentialRampToValueAtTime(.001,n+.3);o.connect(e).connect(master);o.start(n);o.stop(n+.3)}
   else if(k==='grand')[['C4','G4','E5','C6'],['F4','A4','C5','F5'],['G4','B4','D5','G5'],['C4','E5','G5','C6','E6']].forEach((ch,i)=>ch.forEach((x,j)=>bell(hz(x),n+i*.42+j*.045,2.4,.14)))}
-// carols play from an audio file: iPhones mute synthesised sound when the ring switch is off, but not this
-let mu;
-export function music(on){musicOn=on;$('#snd').setAttribute('aria-pressed',on);if(!mu){mu=new Audio('a/carols.m4a');mu.loop=true;mu.preload='auto';mu.volume=.6}try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch{}
-  if(on)mu.play().catch(e=>{if(e.name==='AbortError')return;musicOn=false;$('#snd').setAttribute('aria-pressed',false)});else mu.pause()}
-document.addEventListener('visibilitychange',()=>{if(mu&&musicOn)document.hidden?mu.pause():mu.play().catch(()=>{})});
-export const musicPlaying=()=>musicOn;
+// Carols: on by default, from the first touch (phones allow no sound before that). They drop to half while a video has sound.
+// An audio file rather than synthesised sound, because iPhones mute the latter when the ring switch is off.
+const FULL=.6;let mu,fixed=false,live=false,duck=false,low=null,buf,fade=0;musicOn=true;
+const snd=$('#snd');snd.setAttribute('aria-pressed',true);
+function make(){if(mu)return;mu=new Audio('a/carols.m4a');mu.loop=true;mu.preload='auto';mu.volume=FULL;fixed=Math.abs(mu.volume-FULL)>.01}
+function ramp(to){clearInterval(fade);fade=setInterval(()=>{const d=to-mu.volume;if(Math.abs(d)<.03){mu.volume=to;clearInterval(fade)}else mu.volume=clamp(mu.volume+d*.25,0,1)},40)}
+// iPhones ignore volume on audio elements, so there the quiet version is mixed by hand
+async function quiet(at){if(!audio())return;const me=low={at,t:0,src:null};try{buf??=await fetch('a/carols.m4a').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n)))}catch{return}if(low!==me)return;const n=ac.createBufferSource(),g=ac.createGain();n.buffer=buf;n.loop=true;g.gain.value=.5;n.connect(g).connect(ac.destination);n.start(0,at%buf.duration);me.src=n;me.t=ac.currentTime}
+function unquiet(){if(!low)return;const l=low;low=null;if(l.src){try{l.src.stop()}catch{}mu.currentTime=(l.at+ac.currentTime-l.t)%buf.duration}}
+function sync(){make();if(!musicOn||document.hidden){unquiet();mu.pause();return}
+  if(duck&&fixed){if(!low){const at=mu.currentTime;mu.pause();if(live)quiet(at)}return}
+  unquiet();if(!fixed)ramp(duck?FULL/2:FULL);if(mu.paused)return mu.play().then(()=>{live=true;for(const e of WAKE)removeEventListener(e,wake,true)}).catch(()=>{})}
+export function music(on){musicOn=on;snd.setAttribute('aria-pressed',on);try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch{}return sync()}
+export const musicPlaying=()=>musicOn&&live;
+const WAKE=['touchend','pointerup','click','keydown'];function wake(e){if(live||!musicOn||e.target.closest?.('#snd'))return;music(true)}
+for(const e of WAKE)addEventListener(e,wake,true);
+if(document.readyState==='complete')music(true);else addEventListener('load',()=>{if(!live)music(true)});
+document.addEventListener('visibilitychange',()=>{if(live)sync()});
+// is any video on the page playing out loud?
+function listen(){const d=[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted&&!v.ended);if(d!==duck){duck=d;if(live)sync()}else if(live&&musicOn&&!duck&&mu.paused&&!document.hidden)sync()}
+for(const e of ['playing','pause','ended','volumechange'])document.addEventListener(e,()=>setTimeout(listen,30),true);setInterval(listen,900);
 export const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
 // confetti and snow puffs share one overlay canvas that only runs when needed

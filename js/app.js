@@ -1,5 +1,5 @@
-import {$,$$,setLang,t,music,musicPlaying,sfx,buzz,RM,drawStars,whileVisible,fit,rand,near,snowSprite,burst,toast,store} from './core.js?v=1798186014';
-import './hero.js?v=1798186014'; import './gifts.js?v=1798186014'; import './globe.js?v=1798186014'; import './films.js?v=1798186014'; import './game.js?v=1798186014'; import './card.js?v=1798186014'; import './rain.js?v=1798186014'; import './keep.js?v=1798186014'; import './message.js?v=1798186014';
+import {$,$$,setLang,t,music,musicPlaying,sfx,buzz,RM,drawStars,whileVisible,fit,rand,near,snowSprite,burst,toast,store} from './core.js?v=1798186477';
+import './hero.js?v=1798186477'; import './gifts.js?v=1798186477'; import './globe.js?v=1798186477'; import './films.js?v=1798186477'; import './game.js?v=1798186477'; import './card.js?v=1798186477'; import './rain.js?v=1798186477'; import './keep.js?v=1798186477'; import './message.js?v=1798186477';
 
 // dock
 const SEC=[['home','Home','Accueil','home'],['tree','Tree','Sapin','tree'],['gifts','Gifts','Cadeaux','gift'],['globe','Snow globe','Boule à neige','globe'],['films','Videos','Vidéos','film'],['game','Game','Jeu','game'],['card','Card','Carte','card'],['keep','Save the pictures','Garder les images','save'],['rain','Photo storm','Pluie de photos','rain']];
@@ -15,8 +15,8 @@ $('#snd').onclick=()=>music(!musicPlaying());
 setLang(store.get('nj-lang',(navigator.language||'en').startsWith('fr')?'fr':'en'));names();drawStars();
 
 // the 3D parts load only when they are about to be needed
-near($('#tree'),()=>import('./tree.js?v=1798186014'),'1200px');
-let albumMod;const loadAlbum=()=>albumMod??=import('./album.js?v=1798186014');
+near($('#tree'),()=>import('./tree.js?v=1798186477'),'1200px');
+let albumMod;const loadAlbum=()=>albumMod??=import('./album.js?v=1798186477');
 $('#toAlbum').addEventListener('pointerenter',loadAlbum,{once:true});
 $('#toAlbum').onclick=async()=>{sfx('whoosh');buzz([10,30,10]);(await loadAlbum()).openAlbum()};
 const idle=window.requestIdleCallback||(f=>setTimeout(f,1));addEventListener('load',()=>setTimeout(()=>idle(async()=>{try{(await loadAlbum()).warm()}catch{}}),700));
