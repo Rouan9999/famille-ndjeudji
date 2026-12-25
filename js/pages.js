@@ -1,5 +1,5 @@
 // Album contents and how each page is drawn
-import {t,photo,collage,VIDEOS,bitmap,PHOTOS} from './core.js?v=1798188273';
+import {t,photo,collage,VIDEOS,bitmap,PHOTOS} from './core.js?v=1798189385';
 const K=1.35; // pages are drawn sharper than their layout units
 export const PW=960,PH=1440,VR=[.12,.05,.76,.9007]; // video window on a page: x,y,w,h as fractions (9:16)
 const vid=id=>VIDEOS.findIndex(v=>v.id===id);

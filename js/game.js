@@ -1,5 +1,5 @@
 // Peekaboo: catch faces popping out of the snow for thirty seconds
-import {$,$$,sfx,buzz,burst,earn,t,store,rand} from './core.js?v=1798188273';
+import {$,$$,sfx,buzz,burst,earn,t,store,rand} from './core.js?v=1798189385';
 const H=$('#holes'),F=['b-d','b-m','b-s','b-e','b-c','b-y','b-l'],pos=[];
 for(let r=0;r<3;r++)for(let c=0;c<3;c++)pos.push([c*33.33+(r%2?0:0),16+r*27.5]);
 H.innerHTML=[0,1,2].map(r=>pos.slice(r*3,r*3+3).map((p,i)=>`<button class="hole" tabindex="-1" style="left:${p[0]}%;top:${p[1]}%" data-i="${r*3+i}"><img alt="" src=""></button>`).join('')+`<svg class="bank" style="top:${16+r*27.5+24.5}%" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 26Q40 4 90 20T200 16T310 18T400 22V60H0z"/></svg>`).join('');
