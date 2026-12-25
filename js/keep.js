@@ -1,5 +1,5 @@
 // Save the pictures: all at once or one by one, straight to the phone's gallery or WhatsApp
-import {$,PHOTOS,COLLAGES,VIDEOS,pad,t,sfx,buzz,burst,near,toast} from './core.js?v=1798187524';
+import {$,PHOTOS,COLLAGES,VIDEOS,pad,t,sfx,buzz,burst,near,toast} from './core.js?v=1798188273';
 const NM='Famille Ndjeudji';
 const SETS=[
  {id:'c',n:['Collages','Collages'],one:['collage','collage'],L:Array.from({length:COLLAGES},(_,i)=>({u:`dl/c${pad(i+1)}.jpg`,th:`t/c${pad(i+1)}.webp`,f:`${NM} Collage ${pad(i+1)}.jpg`}))},

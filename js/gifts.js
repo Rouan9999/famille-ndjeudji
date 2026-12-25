@@ -1,5 +1,5 @@
 // Fourteen wrapped collages: tap anywhere on a gift, or drag the bow off
-import {$,$$,COLLAGES,collage,openCollage,sfx,buzz,burst,earn,store,pad,rand} from './core.js?v=1798187524';
+import {$,$$,COLLAGES,collage,openCollage,sfx,buzz,burst,earn,store,pad,rand} from './core.js?v=1798188273';
 const P=n=>`repeating-linear-gradient(0deg,rgba(15,4,6,.5) 0 ${n}px,transparent ${n}px ${2*n}px),repeating-linear-gradient(90deg,rgba(15,4,6,.5) 0 ${n}px,transparent ${n}px ${2*n}px),#d5161f`;
 const WR=['#ffffff','#fdfefe','radial-gradient(circle at 25% 30%,#dbe7ef 0 5px,transparent 6px) 0 0/44px 44px,radial-gradient(circle at 75% 80%,#dbe7ef 0 3px,transparent 4px) 0 0/44px 44px,#fff','repeating-linear-gradient(45deg,#fff 0 16px,#e8f1f7 16px 32px)','repeating-linear-gradient(90deg,#fff 0 22px,#eaf2f8 22px 30px)'];
 const RB=[['linear-gradient(90deg,#a90f18,#e8363f 45%,#a90f18)','#d5161f',['#e02a33','#ab1019','#7c0810']],[P(7),'#a5121b',['#e02a33','#ab1019','#7c0810']],['linear-gradient(90deg,#123f28,#2b7f53 45%,#123f28)','#1c6b43',['#2b8558','#155035','#0b3220']],['linear-gradient(90deg,#9a6a16,#f2d078 45%,#9a6a16)','#d9a93e',['#f0cc72','#c18e2a','#875a10']]];

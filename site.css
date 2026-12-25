@@ -36,8 +36,8 @@ h2{font-size:clamp(46px,13vw,84px);padding:.06em .1em .14em}
 /* hero */
 #home{--fs:clamp(40px,min(16.4vw,8.8svh),124px);--tb:calc(92px + var(--sat) + 2.2*var(--fs));padding:0;height:100svh;min-height:560px;background:linear-gradient(#dfeef8 0,#f6fbfe 46%,#fff 70%)}
 #home h1{position:absolute;z-index:8;left:0;right:0;top:calc(70px + var(--sat));text-align:center;font-size:var(--fs);line-height:.84;pointer-events:none;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 8px 12px rgba(90,40,50,.25))}
-#home h1 span{display:block;width:max-content;padding:.05em .08em .16em;margin:-.05em auto -.16em}
-.when{position:absolute;z-index:8;left:0;right:0;margin:0;text-align:center;pointer-events:none;top:calc(78px + var(--sat) + 1.74*var(--fs));font:600 calc(.4*var(--fs))/1 "Sansita Swashed",serif;color:var(--green)}
+#home h1 span{display:block;width:max-content;padding:.05em .08em .34em;margin:-.05em auto -.34em}
+.when{position:absolute;z-index:8;left:0;right:0;margin:0;text-align:center;pointer-events:none;top:calc(78px + var(--sat) + 1.83*var(--fs));font:600 calc(.4*var(--fs))/1 "Sansita Swashed",serif;color:var(--green)}
 .land,.land>*{position:absolute;left:0}.land{inset:0}
 .h{position:absolute;left:-6%;width:112%;filter:none}
 .h1l{bottom:14%;height:38%;fill:#e3eef6}.h2l{bottom:4%;height:34%;fill:#eef5fa}.h3l{bottom:-2%;height:17%;fill:#fff;z-index:5}
@@ -201,7 +201,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border:3px solid #e7c
 @media(min-width:900px){.gift{width:min(38svh,340px)}}
 
 .hint .ms{display:none}@media(hover:hover) and (pointer:fine){.hint .fg{display:none}.hint .ms{display:block}}
-@media(min-aspect-ratio:11/10){#home{--fs:min(8.7vw,20svh)}#home h1{left:3%;right:auto;width:42%;top:22svh}.when{left:3%;right:auto;width:42%;top:calc(23svh + 1.76*var(--fs))}.fam{left:73.5%;width:min(48vw,84svh);bottom:8%}.hint{left:24%;bottom:15svh}.tap{left:24%;translate:-50% 0;bottom:20svh}}
+@media(min-aspect-ratio:11/10){#home{--fs:min(8.7vw,20svh)}#home h1{left:3%;right:auto;width:42%;top:22svh}.when{left:3%;right:auto;width:42%;top:calc(23svh + 1.86*var(--fs))}.fam{left:73.5%;width:min(48vw,84svh);bottom:8%}.hint{left:24%;bottom:15svh}.tap{left:24%;translate:-50% 0;bottom:20svh}}
 /* keep the pictures */
 #keep{background:linear-gradient(#fbfeff,#e9f3f9)}
 .ktabs{position:relative;z-index:3;display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap;justify-content:center}

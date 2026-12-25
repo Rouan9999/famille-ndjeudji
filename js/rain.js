@@ -1,5 +1,5 @@
 // Photo storm: all 46 photos fall like snow, pile up, and can be thrown
-import {$,PHOTOS,bitmap,sfx,buzz,openPhoto,whileVisible,fit,rand,clamp,near,RM} from './core.js?v=1798187524';
+import {$,PHOTOS,bitmap,sfx,buzz,openPhoto,whileVisible,fit,rand,clamp,near,RM} from './core.js?v=1798188273';
 const cv=$('#rainC'),x=cv.getContext('2d');const FT=296;let at,W,H,S,B=[],held=null,down=null,hist=[],started=false;
 function size(){fit(cv,1.75);W=cv.clientWidth;H=cv.clientHeight;S=clamp(W*.24,82,150)}
 function drop(){size();const o=[...Array(PHOTOS).keys()].sort(()=>Math.random()-.5);B=o.map((i,k)=>({i,x:rand(S*.4,W-S*.4),y:RM?rand(H*.3,H*.8):-S-k*62,vx:rand(-1,1),vy:0,a:rand(-.5,.5),w:rand(-.03,.03),f:H-FT-S*.45-rand(0,1)**1.35*(H-FT-S*1.25-190),s:rand(.88,1.1),rest:false}));sfx('whoosh')}
